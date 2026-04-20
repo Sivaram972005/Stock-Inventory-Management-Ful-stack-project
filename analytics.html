@@ -1,0 +1,238 @@
+<!-- Login Check -->
+<script>
+/* Check if user is logged in.
+   If not, redirect to login page */
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Page Title -->
+    <title>Analytics</title>
+
+    <!-- Bootstrap for styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Chart.js Library (for graphs) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Body styling */
+        body { 
+            display: flex; /* Sidebar + main layout */
+            background: #f5f6fa; 
+            font-family: Arial; 
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: rgb(228, 225, 235);
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        /* Sidebar text */
+        .sidebar a {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            text-decoration: none;
+            color: rgb(17, 4, 4);
+            border-radius: 8px;
+        }
+
+        /* Active page highlight */
+        .sidebar a.active { 
+            background: #be7d04; 
+        }
+
+        /* Main content */
+        .main { 
+            flex: 1; 
+            padding: 20px; 
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Card styling */
+        .card {
+            border-radius: 15px;
+            background: white;
+            padding: 20px;
+        }
+
+        /* Rank circle */
+        .rank {
+            width: 35px;
+            height: 35px;
+            background: #e68917;
+            border-radius: 50%; /* Makes circle */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Revenue text */
+        .revenue {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar Navigation -->
+<div class="sidebar">
+    <h4> Inventory</h4>
+    <p class="text-muted">Management</p>
+
+    <!-- Navigation Links -->
+    <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+    <a href="products.html"><i class="bi bi-box"></i> Products</a>
+    <a href="alerts.html"><i class="bi bi-exclamation-triangle"></i> Alerts</a>
+    <a href="analytics.html"><i class="bi bi-bar-chart"></i> Analytics</a>
+    <a href="reports.html"><i class="bi bi-file-text"></i> Reports</a>
+
+    <!-- Logout -->
+    <a onclick="logout()" class="text-danger mt-5">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar mb-4">
+        <h3>Analytics</h3>
+
+        <!-- User Info -->
+        <div>
+            <i class="bi bi-bell me-3"></i>
+            <small>Administrator</small>
+        </div>
+    </div>
+
+    <!-- Pie Chart Section -->
+    <div class="card mb-4">
+        <!-- Canvas for chart -->
+        <canvas id="chart"></canvas>
+    </div>
+
+    <!-- Top Selling Products Table -->
+    <div class="card">
+        <h5>Top Selling Products</h5>
+
+        <table class="table mt-3">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Product Name</th>
+                    <th>Units Sold</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td><div class="rank">1</div></td>
+                    <td>Amul Taaza Milk 1L</td>
+                    <td>2450</td>
+                    <td class="revenue">₹1,51,900</td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr>
+                    <td><div class="rank">2</div></td>
+                    <td>Fresh Tomatoes (1kg)</td>
+                    <td>1850</td>
+                    <td class="revenue">₹83,250</td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr>
+                    <td><div class="rank">3</div></td>
+                    <td>Britannia Good Day Biscuits</td>
+                    <td>1780</td>
+                    <td class="revenue">₹62,300</td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr>
+                    <td><div class="rank">4</div></td>
+                    <td>Tata Salt (1kg)</td>
+                    <td>1420</td>
+                    <td class="revenue">₹31,240</td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr>
+                    <td><div class="rank">5</div></td>
+                    <td>Coca Cola 2L</td>
+                    <td>1320</td>
+                    <td class="revenue">₹1,18,800</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Chart Script -->
+<script>
+/* Create Pie Chart using Chart.js */
+new Chart(document.getElementById('chart'), {
+    type: 'pie', /* Chart type */
+
+    data: {
+        /* Categories */
+        labels: [
+            'Fresh Produce (300)',
+            'Snacks & Packaged Food (195)',
+            'Beverages (280)',
+            'Staples (165)'
+        ],
+
+        datasets: [{
+            /* Data values */
+            data: [300, 195, 280, 165],
+
+            /* Colors for chart */
+            backgroundColor: [
+                '#3b82f6',
+                '#8b5cf6',
+                '#f59e0b',
+                '#ec4899'
+            ]
+        }]
+    }
+});
+</script>
+
+<!-- Logout Script -->
+<script>
+/* Logout function */
+function logout() {
+    localStorage.removeItem("loggedIn"); /* Remove login */
+    window.location.href = "login.html"; /* Redirect */
+}
+</script>
+
+</body>
+</html>

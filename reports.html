@@ -1,0 +1,248 @@
+<!-- Login Check -->
+<script>
+/* Check if user is logged in */
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html"; /* Redirect if not logged in */
+}
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Page Title -->
+    <title>Reports</title>
+
+    <!-- Bootstrap for UI -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* Body layout */
+        body { 
+            display: flex; 
+            background: #f5f6fa; 
+            font-family: Arial; 
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: white;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        /* Sidebar links */
+        .sidebar a {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            text-decoration: none;
+            color: black;
+            border-radius: 8px;
+        }
+
+        /* Active link */
+        .sidebar a.active { 
+            background: #e0e7ff; 
+        }
+
+        /* Main content */
+        .main { 
+            flex: 1; 
+            padding: 20px; 
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Card styling */
+        .card {
+            border-radius: 15px;
+            padding: 20px;
+            background: white;
+        }
+
+        /* Metric value */
+        .metric {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Growth indicator */
+        .growth {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h4>Inventory</h4>
+    <p class="text-muted">Management</p>
+
+    <!-- Navigation -->
+    <a href="dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+    <a href="products.html"><i class="bi bi-box"></i> Products</a>
+    <a href="alerts.html"><i class="bi bi-exclamation-triangle"></i> Alerts</a>
+    <a href="analytics.html"><i class="bi bi-bar-chart"></i> Analytics</a>
+    <a href="reports.html"><i class="bi bi-file-text"></i> Reports</a>
+
+    <!-- Logout -->
+    <a onclick="logout()" class="text-danger mt-5">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar mb-4">
+        <h3>Reports</h3>
+
+        <!-- User Info -->
+        <div>
+            <i class="bi bi-bell me-3"></i>
+            <strong>John Doe</strong><br>
+            <small>Administrator</small>
+        </div>
+    </div>
+
+    <!-- Date Filter Section -->
+    <div class="card mb-4">
+        <div class="row align-items-end">
+
+            <!-- Start Date -->
+            <div class="col-md-4">
+                <label>Start Date</label>
+                <input type="date" class="form-control" value="2026-01-01">
+            </div>
+
+            <!-- End Date -->
+            <div class="col-md-4">
+                <label>End Date</label>
+                <input type="date" class="form-control" value="2026-02-02">
+            </div>
+
+            <!-- Generate Report Button -->
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100 mt-3">
+                    <i class="bi bi-file-earmark-text"></i> Generate Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metrics Section -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Revenue -->
+        <div class="col-md-6">
+            <div class="card">
+                <p>Total Revenue</p>
+                <div class="metric">₹12,54,500</div>
+                <span class="growth">+15.3%</span>
+            </div>
+        </div>
+
+        <!-- Total Orders -->
+        <div class="col-md-6">
+            <div class="card">
+                <p>Total Orders</p>
+                <div class="metric">12,340</div>
+                <span class="growth">+12.8%</span>
+            </div>
+        </div>
+
+        <!-- Products Sold -->
+        <div class="col-md-6">
+            <div class="card">
+                <p>Products Sold</p>
+                <div class="metric">35,670</div>
+                <span class="growth">+8.5%</span>
+            </div>
+        </div>
+
+        <!-- Average Order Value -->
+        <div class="col-md-6">
+            <div class="card">
+                <p>Average Order Value</p>
+                <div class="metric">₹101.66</div>
+                <span class="growth">+2.1%</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="mb-4">
+
+        <!-- Export PDF -->
+        <button class="btn btn-danger me-3">
+            <i class="bi bi-download"></i> Export as PDF
+        </button>
+
+        <!-- Export Excel -->
+        <button class="btn btn-success">
+            <i class="bi bi-download"></i> Export as Excel
+        </button>
+    </div>
+
+    <!-- Report Table -->
+    <div class="card">
+        <h5>Sales Report Data</h5>
+        <p class="text-muted">Report period: 2026-01-01 to 2026-02-02</p>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Orders</th>
+                    <th>Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>2026-01-01</td>
+                    <td>120</td>
+                    <td>₹15,000</td>
+                </tr>
+                <tr>
+                    <td>2026-01-15</td>
+                    <td>300</td>
+                    <td>₹40,000</td>
+                </tr>
+                <tr>
+                    <td>2026-02-01</td>
+                    <td>500</td>
+                    <td>₹60,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Logout Script -->
+<script>
+/* Logout function */
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
